@@ -28,3 +28,18 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: API and dashboard respond
+        run: |
+          for i in $(seq 1 60); do curl -fsS localhost:8000/health && break; sleep 3; done
+          curl -fsS localhost:8000/health
+          curl -fsS localhost:8000/ | grep -q '<div id="root">'
+          curl -fsS -H 'Content-Type: application/json' -d '{"signals":[0.4,0.8]}' localhost:8000/api/v1/risk/analyze
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down -v
