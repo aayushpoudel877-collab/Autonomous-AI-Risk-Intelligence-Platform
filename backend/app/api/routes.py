@@ -12,7 +12,8 @@ def risk_analysis(payload:RiskAnalysisRequest):
 
 @router.post("/risk/explain")
 def risk_explanation(payload:RiskAnalysisRequest):
-    result=analyze_risk(payload)
+    # Explaining re-scores the same signals; only /risk/analyze counts as an inference.
+    result=analyze_risk(payload,record_telemetry=False)
     explanation=explain_risk(dict(zip([f"signal_{i}" for i in range(len(payload.signals))],payload.signals)),result.risk_score/100)
     return {"risk":result,"explanation":explanation}
 

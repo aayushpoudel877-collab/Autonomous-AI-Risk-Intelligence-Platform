@@ -31,6 +31,14 @@ Data -> validation -> classical ML / MLP / GRU -> optional NLP + vision encoders
 
 Open /docs for interactive API documentation.
 
+Dashboard (Node.js 20+):
+
+    cd frontend
+    npm install
+    npm run build
+
+Then restart the API and open http://localhost:8000. The API serves the built dashboard. For live frontend editing, run `npm run dev` in `frontend/` instead and open http://localhost:5173; it proxies API calls to port 8000.
+
 For deep learning:
 
     pip install -e ".[deep-learning]"
