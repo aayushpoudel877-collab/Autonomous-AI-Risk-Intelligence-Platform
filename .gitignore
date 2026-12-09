@@ -8,3 +8,7 @@ __pycache__/
 *.db
 data/model_registry.json
 data/synthetic/*.npy
+frontend/node_modules/
+frontend/dist/
+*.egg-info/
+data/*.jsonl
